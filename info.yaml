@@ -1,0 +1,72 @@
+# Tiny Tapeout project information
+project:
+  title:        "PolyWave 2"
+  author:       "Riccardo Pellegrini"
+  discord:      ""
+  description:  "Quadrature baseband source: four 12-bit DACs (I+, I-, Q+, Q-) loaded over a 16-bit double-buffered bus, up to 2.5 MS/s complex"
+  language:     "Analog"
+  clock_hz:     5000000   # 5 MHz from the RP2350 PIO = 2.5 MS/s complex (2 words per sample)
+
+  tiles: "1x2"
+
+  analog_pins: 4
+  # The DAC drivers use 3.3 V devices and run from VDPWR, which is also the
+  # DAC full scale. No second analog supply is used.
+  uses_vapwr: false
+
+  top_module:  "tt_um_odgrip_polywave2"
+
+  # Synthesizable sources. pw2_dac_bb.v is the black-box view of the analog
+  # DAC macro (custom layout), so that these files alone pass a Yosys
+  # hierarchy check. The behavioural DAC model src/pw2_dac_model.v is for
+  # simulation only and is deliberately NOT listed: it must never become
+  # logic. test/Makefile uses project.v, pw2_core.v and the model instead of
+  # the black box.
+  source_files:
+    - "project.v"
+    - "pw2_core.v"
+    - "pw2_dac_bb.v"
+
+# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
+# Bus word on every rising clock edge: {uio[7:0], ui[7:0]} = {CMD[1:0], ADDR[1:0], D[11:0]}
+pinout:
+  # Inputs
+  ui[0]: "D0"
+  ui[1]: "D1"
+  ui[2]: "D2"
+  ui[3]: "D3"
+  ui[4]: "D4"
+  ui[5]: "D5"
+  ui[6]: "D6"
+  ui[7]: "D7"
+
+  # Outputs (update counter)
+  uo[0]: "CNT0"
+  uo[1]: "CNT1"
+  uo[2]: "CNT2"
+  uo[3]: "CNT3"
+  uo[4]: "CNT4"
+  uo[5]: "CNT5"
+  uo[6]: "CNT6"
+  uo[7]: "CNT7"
+
+  # Bidirectional pins (all inputs)
+  uio[0]: "D8"
+  uio[1]: "D9"
+  uio[2]: "D10"
+  uio[3]: "D11"
+  uio[4]: "ADDR0"
+  uio[5]: "ADDR1"
+  uio[6]: "CMD0"
+  uio[7]: "CMD1"
+
+  # Analog pins
+  ua[0]: "I+"
+  ua[1]: "I-"
+  ua[2]: "Q+"
+  ua[3]: "Q-"
+  ua[4]: ""
+  ua[5]: ""
+
+# Do not change!
+yaml_version: 6
